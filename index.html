@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+
+        <title>Cool OS</title>
+
+        <link rel="stylesheet" href="style.css">
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-sclae=1.0">
+
+    </head>
+
+    <body>
+
+        <div class="os-wallpaper"></div>
+
+        <div id="boot-screen">
+
+            <div class="boot-text">
+
+                <h1>COOL_OS</h1>
+
+                    <p>INITIALIZING OS</p>
+
+                    <p>LOADING BARN DOOR PROTOCOLS.......</p>
+
+            </div>
+
+        </div>
+
+        <div class="os-container">
+
+            <header class="status-bar">
+
+                <span id="system-time">0000.00.00 │ 00:00:00 </span>
+                <span class="system-ver">COOL_v1.0</span>
+
+            </header>
+
+            <div class="deco-line-heavy"></div>
+
+            <section class="hero-section">
+
+                <h1>HELL YEAHHHHHHHHHH</h1>
+
+                <H2>IT'S A DUMMY</H2>
+
+            </section>
+
+            <main class="menu-grid">
+
+                <div class="deco-line-pattern">----------------------</div>
+
+                    <button class="menu-item" onclick="openApp('data-log')">
+
+                        <span class="item-num">01</span>
+
+                        <span class="item-title">DATA LOG</span>
+
+                        <span class="item-tag">[ REPOSITORY ]</span>
+
+                    </button>
+
+                    <button class="menu-item" onclock="openApp('chrono')">
+
+                        <span class="item-num">02 </span>
+
+                        <span class="item-title">CHRONO</span>
+
+                        <span class="item-tag">[ ENGINE ]</span>
+
+                    </button>
+
+                    <button class="menu-item" onclick="openApp('parameters')">
+
+                        <span class="item-num">03 </span>
+
+                        <span class="item-title">PARAMETERS</span>
+
+                        <span class="item-tag">[ CONFIG ]</span>
+
+                    </button>
+
+                    <button class="menu-item" onclick="openApp('mood-board')">
+
+                        <span class="item-num">04 </span>
+
+                        <span class="item-num">MOOD BOARD</span>
+
+                        <span c;ass="item-tag">[ GENERATOR ]</span>
+
+                    </button>
+
+                    <button class="menu-item" onclick="openApp('gallery')">
+
+                        <span class="item-num">05 </span>
+
+                        <span class="item-title">GALLERY</span>
+
+                        <span class="item-tag">[ ARCHIVES ]</span>
+
+                    </button>
+
+                    <button class="menu-item" onclick="openApp('arcade')">
+
+                        <span class="item-num">06 </span>
+
+                        <span class="item-num">ARCADE</span>
+
+                        <span class="item-tag">[ SIMULATOR ]</span>
+
+                    </button>
+
+                    <div class="deco-line-pattern">---------------------------------------</div>
+
+            </main>
+
+            <section id="app-window" class="app-window hidden">
+
+                <div class="app-header">
+
+                    <span id="app-title">MODULE_TITLE</span>
+
+                    <div style="display: flex; gap:10px;">
+
+                        <button class="close-btn" onmousedown="event.stopPropagation()" onclick="minimizeApp()">[ - ]</button>
+
+                         <button class="close-btn" onmousedown="event.stopPropagation()" onclick="closeApp()">[ X ]</button>
+
+                    </div>
+
+                </div>
+
+                <div class="deco-line-thin"></div>
+
+                <div id="app-body" class="app-body"></div>
+
+            </section>
+
+        </div>
+
+        <script src="script.js"></script>
+
+    </body>
+
+</html>
