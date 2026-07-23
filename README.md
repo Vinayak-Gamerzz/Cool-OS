@@ -1,6 +1,7 @@
 # Cool-OS
 
 so I was messing around with project ideas and design and thought what if I made a fake operating system. thats basically this
+it is a web playable means it will run on your browser no need of any setup or commands to run.
 
 <img width="1835" height="863" alt="image" src="https://github.com/user-attachments/assets/e205ff6c-eafc-4d67-b648-1da4ba4b52b4" />
 
