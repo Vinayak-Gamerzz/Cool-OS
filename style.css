@@ -8,8 +8,8 @@
     --slate: #557788;
     --pop-black: #0f0e0e;
 
-    --pop-pink: #ff8fb6;
-    --pop-yellow: #fce260;
+    --pop-red: #ff0059;
+    --pop-green: #60fc77;
     --pop-teal: #4adad0;
 
 }
@@ -28,10 +28,10 @@ body {
 
     background-color: var(--bg-cream);
     background-image:
-        linear-gradient(var(--pop-yellow) 40px, transparent 40px),
-        linear-gradient(var(--pop-yellow) 40px, transparent 40px),
-        conic-gradient(transparent 90deg, var(--pop-pink) 90deg 180deg, transparent 180deg 270deg, var(--pop-teal) 270deg),
-        conic-gradient(var(--pop-teal) 90deg, transparent 90deg 180deg, var(--pop-pink) 180deg 270deg, transparent 270deg);
+        linear-gradient(var(--pop-green) 40px, transparent 40px),
+        linear-gradient(var(--pop-green) 40px, transparent 40px),
+        conic-gradient(transparent 90deg, var(--pop-red) 90deg 180deg, transparent 180deg 270deg, var(--pop-teal) 270deg),
+        conic-gradient(var(--pop-teal) 90deg, transparent 90deg 180deg, var(--pop-red) 180deg 270deg, transparent 270deg);
     background-position: 
         left 80px top 0px,
         right 80px top 0px,
@@ -296,7 +296,7 @@ body {
 
 .pop-chrono-box {
 
-    background-color: var(--pop-yellow);
+    background-color: var(--pop-green);
     border: 4px solid var(--pop-black);
     padding: 25px;
     box-shadow: 8px 8px 0px var(--pop-black);
@@ -312,7 +312,7 @@ body {
     font-weight: 900;
     color: var(--pop-black);
     -webkit-text-stroke: 2px var(--bg-cream);
-    text-shadow: 4px 4px 0px var(--pop-pink);
+    text-shadow: 4px 4px 0px var(--pop-red);
     font-family: 'Impact', 'Arial Black', sans-serif;
     letter-spacing: 2px;
     margin: 10px 0;
@@ -352,7 +352,7 @@ body {
 
 .pop-btn:hover {
 
-    background-color: var(--pop-pink);
+    background-color: var(--pop-red);
     color: white;
 
 }
@@ -503,7 +503,7 @@ body.cyberpunk .param-btn {
 .art-btn {
 
     width: 100%;
-    background-color: var(--pop-pink);
+    background-color: var(--pop-red);
     color: white;
     border: 3px solid var(--charcoal);
     padding: 15px;
@@ -575,7 +575,7 @@ body.cyberpunk .param-btn {
         width: 100vw;
         height: 100vh;
         background-color: var(--charcoal);
-        color: var(--pop-yellow);
+        color:beige;
         z-index: 99999;
         display: flex;
         flex-direction: column;
@@ -594,7 +594,7 @@ body.cyberpunk .param-btn {
     .boot-text h1 {
 
         font-size: 4rem;
-        color: var(--pop-pink);
+        color: lightblue;
         margin-bottom: 20px;
 
     }
@@ -655,11 +655,11 @@ body.cyberpunk .param-btn {
 
     }
 
-    .folder-pink { background-color: var(--pop-pink); color:white; }
-    .folder-yellow { background-color: var(--pop-yellow); color: var(--charcoal); }
+    .folder-pink { background-color: var(--pop-red); color:white; }
+    .folder-yellow { background-color: var(--pop-green); color: var(--charcoal); }
 
     .folder-teal { background-color: var(--pop-teal); color: var(--charcoal); }
-    .folder-dark { background-color: var(--charcoal); color: var(--pop-yellow); }
+    .folder-dark { background-color: var(--charcoal); color: var(--pop-green); }
 
     body.cyberpunk .gallery-folder {
 
@@ -709,7 +709,7 @@ body.cyberpunk .param-btn {
 
         #dino::after {
 
-            content: "🦖";
+            content: "🐕";
             font-size: 35px;
             line-height: 40px;
 
@@ -742,19 +742,19 @@ body.cyberpunk .param-btn {
             }
 
             .obstacle-single {top: 110px; width: 30px; height: 40px; font-size: 35px; }
-             .obstacle-single::after { content: "🌵"; }
+             .obstacle-single::after { content: "🧱"; }
 
              .obstacle-double { top: 110px; width: 50px; height: 40px; font-size: 35px; }
-             .obstacle-double::after { content:  "🌵🌵"; }
+             .obstacle-double::after { content:  "🧱🧱"; }
 
              .obstacle-triple { top: 110px; width: 70px; height: 40px; font-size: 35px; }
-             .obstacle-triple::after { content: "🌵🌵🌵"; }
+             .obstacle-triple::after { content: "🧱🧱🧱"; }
 
              .obstacle-bird-low { top: 105px; width: 40px; height: 40px; font-size: 35px; transform: scaleX(1); }
-             .obstacle-bird-low::after { content: "🦅"; display: block; }
+             .obstacle-bird-low::after { content: "🐩"; display: block; }
 
              .obstacle-bird-high { top: 50px; width: 40px; height: 40px; font-size: 35px; transform: scaleX(1); }
-             .obstacle-bird-high::after { content: "🦅"; display: block; }
+             .obstacle-bird-high::after { content: "🐩"; display: block; }
 
              body.cyberpunk #cactus { background-color: #00ffcc }
              .cactus-move {
