@@ -6,7 +6,7 @@
     --terracotta: #cc6655;
     --mustard: #e59933;
     --slate: #557788;
-    --pop-bloack: #0f0e0e;
+    --pop-black: #0f0e0e;
 
     --pop-pink: #ff8fb6;
     --pop-yellow: #fce260;
@@ -87,3 +87,265 @@ body {
 
 }
 
+.deco-line-pattern {
+
+    color: var(--slate);
+    font-size: 0.8rem;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    margin: 10px 0;
+
+}
+
+.hero-section {
+
+    margin-bottom: 60px;
+
+}
+
+.hero-section h1 {
+
+    font-size: 3.5rem;
+    color: var(--terracotta);
+    font-weight: 900;
+
+}
+
+.hero-section h2 {
+
+    font-size: 3rem;
+    color: var(--charcoal);
+    font-weight: 900;
+    line-height: 0.9;
+
+}
+
+.menu-grid {
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+.menu-item {
+
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1rem;
+    transition: background 0.2s ease;
+
+}
+
+.menu-item:hover {
+
+    background-color: #f0ede0;
+
+}
+
+.item-num { color: var(--mustard); font-weight: bold; margin-right: 10px; }
+
+.item-title { color: var(--charcoal); font-weight: bold; flex-grow: 1; }
+
+.item-tag { color: var(--sage); font-size: 0.85rem; }
+
+.app-window {
+
+    position: absolute;
+    top: 15%;
+    left: 15%;
+    width: 650px;
+    border: 3px solid var(--charcoal);
+    padding: 0;
+    background-color: var(--bg-cream);
+    box-shadow: 10px 10px 0px var(--charcoal);
+    z-index: 100;
+
+}
+
+.app-header {
+
+    background-color: var(--mustard);
+    color: var(--charcoal);
+    padding: 10px 15px;
+    border-bottom: 3px solid var(--charcoal);
+    display: flex;
+    justify-content: space-between;
+    font-weight: 900;
+    cursor: grab;
+
+}
+
+.app-header:active {
+
+    background-color: var(--mustard);
+    color: var(--charcoal);
+    padding: 10px 15px;
+    border-bottom: 3px solid var(--charcol);
+    display: flex;
+    justify-content: space-between;
+    font-weight: 900;
+    cursor: grab;
+
+}
+
+.app-body {
+
+    padding: 15px 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+
+}
+
+.hidden {
+
+    display: none !important;
+
+}
+
+.log-form {
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+
+}
+
+.log-input {
+
+    width: 100%;
+    padding: 12px;
+    background-color: transparent;
+    border: 2px solid var(--charcoal);
+    color:var(--charcoal);
+    font-size: 0.95rem;
+    outline: none;
+
+}
+
+.log-input:focus {
+
+    border-color: var(--mustard)
+
+}
+
+.log-submit-btn {
+
+    align-self: flex-start;
+    background-color: var(--charcoal);
+    color: var(--bg-cream);
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+}
+
+.log-submit-btn:hover {
+
+    background-color: var(--terracotta);
+
+}
+
+.log-list {
+
+    list-style: none;
+    margin-top: 15px;
+
+}
+
+.log-list-item {
+
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--slate);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+
+}
+
+.log-index {
+
+    color: var(--mustard);
+    font-weight: bold;
+    margin-right: 15px;
+
+}
+
+.log-text {
+
+    flex-grow: 1;
+    color: var(--charcoal);
+
+}
+
+.log-date {
+
+    color: var(--sage);
+    font-size: 0.8rem;
+
+}
+
+.pop-chrono-box {
+
+    background-color: var(--pop-yellow);
+    border: 4px solid var(--pop-black);
+    padding: 25px;
+    box-shadow: 8px 8px 0px var(--pop-black);
+    text-align: center;
+    margin: 15px 0;
+    transform: rotate(-1deg);
+
+}
+
+.pop-chrono-display {
+
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--pop-black);
+    -webkit-text-stroke: 2px var(--bg-cream);
+    text-shadow: 4px 4px 0px var(--pop-pink);
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 2px;
+    margin: 10px 0;
+
+}
+
+.pop-chrono-controls {
+
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px 0;
+
+}
+
+.pop-btn {
+
+    background-color: var(--pop-teal);
+    color: var(--pop-black);
+    border: 3px solid var(--pop-black);
+    padding: 10px 20px;
+    font-family: 'Impact', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px var(--pop-black);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+
+}
+
+.pop-btn:active {
+
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--pop-black);
+
+}
