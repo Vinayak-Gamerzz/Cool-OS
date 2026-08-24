@@ -102,14 +102,14 @@ function openApp(appId) {
     } else if (appId === 'settings') {
         titleEl.textContent = 'MODULE 03 // SETTINGS';
 
-        const currentTheme = document.body.classList.contains('cyberpunk') ? 'SWISS DAY' : 'CYBERPUNK NIGHT';
+        const currentTheme = document.body.classList.contains('cyberpunk') ? 'MIDNIGHT' : 'CYBERPUNK NIGHT';
 
         bodyEl.innerHTML = `
         <p style="color: var(--slate); font-size: 0.85rem; margin-bottom: 15px;">[ SYSTEM MATRIX INTERFACE DESIGN OVERRIDES ]</p>
         <div class="param-toggle-box">
             <div>
                 <strong style="display:block;">CHROMATIC PROFILE</strong>
-                <span style="font-size:0.8rem; color: var(--slate);">Toggle between Swiss minimal canvas and dark terminal architecture.</span>
+                <span style="font-size:0.8rem; color: var(--slate);">Toggle between Midnight minimal canvas and dark terminal architecture.</span>
             </div>
             <button id="theme-toggle-btn" class="param-btn" onclick="toggleSystemTheme()">[ SWITCH TO ${currentTheme} ]</button>
         </div>
@@ -412,7 +412,7 @@ function toggleSystemTheme() {
     body.classList.toggle('cyberpunk');
     
     if (body.classList.contains('cyberpunk')) {
-        btn.textContent = '[ SWITCH TO SWISS DAY ]';
+        btn.textContent = '[ SWITCH TO MIDNIGHT THEME ]';
     } else {
         btn.textContent = '[ SWITCH TO CYBERPUNK NIGHT ]';
     }
@@ -491,6 +491,18 @@ function generateArt() {
 
         canvas.appendChild(shape);
     }
+        const label = document.createElement('div');
+        label.className = 'art-label';
+
+        const activeStyles = [];
+
+        if (useGeo) activeStyles.push('GEOMETRIC');
+        if (useNeon) activeStyles.push('NEON');
+        if (useSwiss) activeStyles.push('SWISS');
+
+        label.textContent = activeStyles.join(' + ') || 'MIDNIGHT';
+
+        canvas.appendChild(label);
 }
 
 function setWallpaper() {

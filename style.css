@@ -1195,3 +1195,20 @@ body.cyberpunk .video-views {
     color: var(--slate);
 
 }
+
+.art-label {
+
+    position: absolute;
+    left: 20px;
+    bottom: 15px;
+    z-index: 9999;
+    color: var(--charcoal);
+    background: var(--bg-cream);
+    border: 2px solid var(--charcoal);
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    pointer-events: none;
+
+}
