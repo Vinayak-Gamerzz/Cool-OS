@@ -241,6 +241,67 @@ function openApp(appId) {
 
         setupTerminal();
 
+     } else if (appId === 'video') {
+
+        titleEl.textContent = 'MODULE 08 // MIDNIGHT VIDEO';
+
+        bodyEl.innerHTML = `
+        <div class="midnight-video">
+
+            <div class="video-search">
+                <span class="video-search-icon">📺</span>
+
+                <input
+                    id="video-search-input"
+                    type="text"
+                    placeholder="SEARCH MIDNIGHT VIDEO..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <div class="video-player-container">
+
+                <video
+                    id="midnight-video-player"
+                    controls
+                    preload="metadata"
+                >
+
+                    <source src="" type="video/mp4">
+                    Your browser does not support video playback.
+                </video>
+
+            </div>
+
+            <div class="video-info">
+
+                <h2 id="current-video-title">
+                    SELECT A VIDEO
+                </h2>
+
+                <p id="current-video-meta">
+                    MIDNIGHT VIDEO // NO VIDEO SELECTED
+                </p>
+
+            </div>
+
+            <div class="deco-line-thin"></div>
+
+            <div class="video-selection-title">
+                [ MIDNIGHT LIBRARY ]
+            </div>
+
+            <div
+                id="midnight-video-list"
+                class="midnight-video-list">
+            </div>
+
+        </div>
+        `;
+
+        setupMidnightVideo();
+
      }
 }
 
@@ -814,5 +875,228 @@ function processTerminalCommand(rawCommand) {
     addTerminalLine(
         'Type "help" to see available commands.'
     );
+
+}
+
+const midnightVideos = [
+
+    {
+
+        id: 1,
+        title: "MIDNIGHT OS // RICK N ROLL",
+        description: "Rick & Rollll",
+        file: "videos/video1.mp4",
+        views: "128 views",
+        duration: "04:21"
+
+    },
+
+    {
+
+        id: 2,
+        title: "MOTIVATIONAL VIDEO",
+        description: "A motivational video",
+        file: "videos/video2.mp4",
+        views: "12k views",
+        duration: "0:30"
+
+    },
+
+    {
+
+        id: 3,
+        title: "BANK BALANCE",
+        description: "Future Bank Balance",
+        file: "videos/video3.mp4",
+        views: "12M views",
+        duration: "0:20"
+
+    },
+
+    {
+
+        id: 4,
+        title: "SPIDERMAN EDIT",
+        description: "A SPIDER MAN EDIT",
+        file: "videos/video4.mp4",
+        views: "17B views",
+        duration: "1:20"
+
+    },
+
+    {
+
+        id: 5,
+        title: "OVERVIEW MIDNIGHT",
+        description: "Overview of Midnight OS",
+        file: "videos/video5.mp4",
+        views: "12 views",
+        duration: "1:00"
+
+    },
+
+    {
+
+        id: 6,
+        title: "ARCADE MIDNIGHT",
+        description: "The sigma male dog of Midnight Arcade",
+        file: "videos/video6.mp4",
+        views: "120B views",
+        duration: "0:50"
+
+    }
+
+];
+
+function setupMidnightVideo() {
+
+    const list = document.getElementById(
+        'midnight-video-list'
+
+    );
+
+    const searchInput = document.getElementById(
+        'video-search-input'
+
+    );
+
+    if (!list || !searchInput) return;
+
+    renderMidnightVideos(midnightVideos);
+
+    searchInput.addEventListener('input', function () {
+        const query = this.value
+            .toLowerCase()
+            .trim();
+
+        if (query === '') {
+            renderMidnightVideos(midnightVideos);
+
+            return;
+
+        }
+
+        const results = midnightVideos.filter(video => {
+            return (
+                video.title.toLowerCase().includes(query) ||
+                video.description.toLowerCase().includes(query)
+            );
+
+        });
+
+        renderMidnightVideos(results);
+
+    });
+
+}
+
+function renderMidnightVideos(videos) {
+
+    const list = document.getElementById(
+        'midnight-video-list'
+    );
+
+    if (!list) return;
+
+    if (videos.length === 0) {
+        list.innerHTML = `
+            <div class="video-empty">
+                NO RESULTS FOUND
+                <br>
+                <span>
+                 TRY ANOTHER SEARCH
+                </span>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    list.innerHTML = videos.map(video => {
+        return `
+            <button
+                class="video-card"
+                onclick="playMidnightVideo(${video.id})"
+            >
+
+                <div class="video-thumbnail">
+
+                    <div class="thumbnail-grid"></div>
+
+                    <span class="thumbnail-play">
+                    =>
+                    </span>
+
+                    <span class="video-duration">
+                    ${video.duration}
+                    </span>
+
+                </div>
+
+                <div class="video-card-info">
+
+                    <h3>
+                        ${video.title}
+                    </h3>
+
+                    <p>
+                        ${video.description}
+                    </p>
+
+                    <span class="video-views">
+                        ${video.views}
+                    </span>
+
+                </div>
+
+            </button>
+
+        `;
+
+    }).join('');
+
+}
+
+function playMidnightVideo(videoId) {
+
+    const video = midnightVideos.find(
+        item => item.id === videoId
+
+    );
+
+    if (!video) return;
+
+    const player = document.getElementById(
+        'midnight-video-player'
+
+    );
+
+    const title = document.getElementById(
+        'current-video-title'
+
+    );
+
+    const meta = document.getElementById(
+
+        'current-video-meta'
+
+    );
+
+    if (!player) return;
+
+    player.src = video.file;
+    title.textContent = video.title;
+
+    meta.textContent = 
+        `${video.views} // $(video.description)`;
+
+    player.load();
+
+    player.play().catch(() => {
+        //browser may block autoplay so it's not an code error reviewers
+    });
+
+    playSound('success');
 
 }
