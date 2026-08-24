@@ -165,40 +165,74 @@ function openApp(appId) {
                 </div>
             </div>
                     `;
+                    
      } else if (appId === 'terminal') {
-        titleEl.textContent = 'MODULE 07 // TERMINAL';
-        bodyEl.innerHTML = `
-        <div class="terminal-container">
+
+    titleEl.textContent = 'MODULE 07 // TERMINAL';
+
+    bodyEl.innerHTML = `
+        <div class="terminal-box">
 
             <div id="terminal-output" class="terminal-output">
-                <div class="terminal-line system">
-                    MIDNIGHT TERMINAL v1.0
-                </div>
 
-                <div class="terminal-line system">
-                    Type <span class="terminal-command">help</span> for available commands
+                <div class="terminal-line">
+                    <span class="terminal-green">
+                        MIDNIGHT_OS TERMINAL v1.0
+                    </span>
                 </div>
 
                 <div class="terminal-line">
-                    midnight@os:~$ <span class="terminal cursor">█</span>
+                    Type <span class="terminal-green">help</span>
+                    to see available commands.
                 </div>
+
+                <br>
+
             </div>
 
-            <div class="terminal-input-line">
-                <span>midnight@os:~$</span>
+            <div class="terminal-input-row">
+
+                <span class="terminal-prompt">
+                    MIDNIGHT@OS:~$
+                </span>
 
                 <input
                     id="terminal-input"
                     type="text"
                     autocomplete="off"
                     spellcheck="false"
-                    autofocus
                 >
+
             </div>
 
-        <div>
+        </div>
+    `;
 
-        `;
+    const terminalInput =
+        document.getElementById('terminal-input');
+
+    terminalInput.focus();
+
+    terminalInput.addEventListener('keydown', function(e) {
+
+        if (e.key === 'Enter') {
+
+            e.preventDefault();
+
+            const command =
+                terminalInput.value.trim();
+
+            if (command === '') return;
+
+            runTerminalCommand(command);
+
+            terminalInput.value = '';
+
+        }
+
+    });
+
+
 
         setTimeout(() => {
             document.getElementById('terminal-input')?.focus();
@@ -330,7 +364,7 @@ let isDragging = false;
 let offsetX, offsetY;
 
 appHeader.addEventListener('mousedown', (e) => {
-    // block drag if clicking the window controls
+
     if (e.target.closest('.close-btn')) return;
 
     isDragging = true;
@@ -497,16 +531,20 @@ function setupTerminal() {
 
     if (!input || !output) return;
 
-    input.addEventListener('keyboard', function (e) {
+    input.addEventListener('keydown', function (e) {
+
         if (e.key !== 'Enter') return;
 
         const command = input.value.trim();
 
         if (command === '') return;
 
+        const output = document.getElementById('terminal-output');
+        output.innerHTML = '';
+
         addTerminalLine(
-            `midnight@os:~$ $(command)`,
-            `command`
+            `midnight@os:~$ ${command}`,
+            'command'
         );
 
         processTerminalCommand(command);
@@ -519,13 +557,23 @@ function setupTerminal() {
 
 function addTerminalLine(text, type = '') {
 
-    const output = document.getElementById('terminal-output');
+    const output =
+        document.getElementById('terminal-output');
+
     if (!output) return;
-    const line = document.createElement('div');
-    line.className = `terminal-line $(type)`;
+
+    const line =
+        document.createElement('div');
+
+    line.className =
+        `terminal-line ${type}`;
+
     line.textContent = text;
+
     output.appendChild(line);
-    output.scrollTop = output.scrollHeight;
+
+    output.scrollTop =
+        output.scrollHeight;
 
 }
 
@@ -565,24 +613,24 @@ function processTerminalCommand(rawCommand) {
         
         addTerminalLine('SYSTEM STATUS', 'system');
 
-        addTerminalLine('NAME            [ PETER PARKER ]');
-        addTerminalLine('HERO NAME       [ SPIDERMAN ]');
-        addTerminalLine('AGE             [ 19 - UP TO DATE ]');
-        addTerminalLine('STATUS          [ FORGOTTEN ]');
-        addTerminalLine('GIRLFRIEND      [ NONE ]');
-        addTerminalLine('BEST FRIEND     [ NED LEEDS ]');
-        addTerminalLine('LOVE INTEREST   [ MJ ]');
-        addTerminalLine('CORE            [ ONLINE ]');
-        addTerminalLine('MEMORY          [ STABLE ]');
-        addTerminalLine('NETWORK         [ OFFLINE ]');
-        addTerminalLine('SECURITY        [ ACTIVE ]');
-        addTerminalLine('PROTOCOL        [ BARN DOOR ]');
-        addTerminalLine('TECHNOLOGY      [ STARK INDUSTRIES ]');
-        addTerminalLine('ENEMY           [ ULTRON, THANOS, DOOM ]')
-        addTerminalLine('ORGANIZATION    [ AVENGERS ]');
-        addTerminalLine('USERS           [ YOU, E.D.I.T.H');
-        addTerminalLine('EX-USERS        [ TONY STARK, FRIDAY, JARVIS, IRONMAN');
-        addTerminalLine('MIDNIGHT        [ RUNNING ]');
+        addTerminalLine('NAME :            [ PETER PARKER ]');
+        addTerminalLine('HERO NAME :       [ SPIDERMAN ]');
+        addTerminalLine('AGE :             [ 19 - UP TO DATE ]');
+        addTerminalLine('STATUS :          [ FORGOTTEN ]');
+        addTerminalLine('GIRLFRIEND :      [ NONE ]');
+        addTerminalLine('BEST FRIEND :     [ NED LEEDS ]');
+        addTerminalLine('LOVE INTEREST :   [ MJ ]');
+        addTerminalLine('CORE :            [ ONLINE ]');
+        addTerminalLine('MEMORY :          [ STABLE ]');
+        addTerminalLine('NETWORK :         [ OFFLINE ]');
+        addTerminalLine('SECURITY :        [ ACTIVE ]');
+        addTerminalLine('PROTOCOL :        [ BARN DOOR ]');
+        addTerminalLine('TECHNOLOGY :      [ STARK INDUSTRIES ]');
+        addTerminalLine('ENEMY :           [ ULTRON, THANOS, DOOM ]')
+        addTerminalLine('ORGANIZATION :    [ AVENGERS ]');
+        addTerminalLine('USERS :           [ YOU, E.D.I.T.H');
+        addTerminalLine('EX-USERS :        [ TONY STARK, FRIDAY, JARVIS, IRONMAN');
+        addTerminalLine('MIDNIGHT :        [ RUNNING ]');
 
         return;
     }
@@ -613,8 +661,158 @@ function processTerminalCommand(rawCommand) {
 
     if (command === 'about') {
 
-        addTerminalLine('MIDNIGHT OS - It is ')
+        addTerminalLine('MIDNIGHT OS - It is a website OS designed By STARK INDUSTRIES By Tony Stark & Friday');
+
+        addTerminalLine('Built with HTML, CSS and JavaScript, originally made by Vinayak:D aka Peter Parker');
+
+        return;
 
     }
+
+    if (command === 'who are you' ||
+        command === 'who are u' ||
+        command === 'what are you'
+    ) {
+        addTerminalLine('I am MIDNIGHT');
+        addTerminalLine('The built-in website assistant of FRIDAY & TONY STARK');
+        addTerminalLine('I only know what my creator taught me Peter Parker aka Vinayak:D');
+
+        return;
+    }
+
+    if (command === 'version') {
+        addTerminalLine('MIDNIGHT_OS v1.0.0');
+        addTerminalLine('BUILD : 2026');
+
+        return;
+
+    }
+
+    if (command === 'open gallery' ||
+        command === 'launch gallery' ||
+        command === 'show gallery'
+    ) {
+        addTerminalLine('SYSTEM: Opening GALLERY...');
+        setTimeout(() => {
+            openApp('gallery');
+        }, 500);
+
+        return;
+
+    }
+
+     if (
+        command === 'open arcade' ||
+        command === 'launch arcade'
+    ) {
+
+        addTerminalLine(
+            'SYSTEM: Opening ARCADE...'
+        );
+
+        setTimeout(() => {
+            openApp('arcade');
+        }, 500);
+
+        return;
+    }
+
+    if (
+        command === 'open pomodoro' ||
+        command === 'open timer' ||
+        command === 'launch pomodoro'
+    ) {
+
+        addTerminalLine(
+            'SYSTEM: Opening POMODORO ENGINE...'
+        );
+
+        setTimeout(() => {
+            openApp('pomodoro');
+        }, 500);
+
+        return;
+    }
+
+    if (
+        command === 'open files' ||
+        command === 'open file'
+    ) {
+
+        addTerminalLine(
+            'SYSTEM: Opening FILES...'
+        );
+
+        setTimeout(() => {
+            openApp('files');
+        }, 500);
+
+        return;
+    }
+
+    if (
+        command === 'open setting' ||
+        command === 'open settings'
+    ) {
+
+        addTerminalLine(
+            'SYSTEM: Opening SETTINGS...'
+        );
+
+        setTimeout(() => {
+            openApp('settings');
+        }, 500);
+
+        return;
+    }
+
+    if (command === 'sudo') {
+
+        addTerminalLine(
+            'Nice try.'
+        );
+
+        addTerminalLine(
+            'ROOT ACCESS: DENIED.'
+        );
+
+        return;
+    }
+
+    if (command === 'hack') {
+
+        addTerminalLine(
+            'Initializing hacking protocol...'
+        );
+
+        setTimeout(() => {
+            addTerminalLine(
+                'Just kidding. This is a fake OS.'
+            );
+        }, 700);
+
+        return;
+    }
+
+    if (command === '42') {
+
+        addTerminalLine(
+            '42.'
+        );
+
+        addTerminalLine(
+            'You already know.'
+        );
+
+        return;
+    }
+
+    addTerminalLine(
+        `COMMAND NOT FOUND: ${rawCommand}`
+    );
+
+    addTerminalLine(
+        'Type "help" to see available commands.'
+    );
 
 }
