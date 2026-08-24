@@ -1,41 +1,56 @@
-# Cool-OS
+# MIDNIGHT-OS
 
-so I was messing around with project ideas and design and thought what if I made a fake operating system. thats basically this is, 
-it is a web playable means it will run on your browser no need of any setup or commands to run.
+so I was messing around with project ideas and design and thought, what if I made a fake operating system for those random 3am coding sessions when you're just sitting there building stuff alone.
 
-<img width="1835" height="863" alt="image" src="https://github.com/user-attachments/assets/e205ff6c-eafc-4d67-b648-1da4ba4b52b4" />
+<img src="IMAGE 1.png">
+
+that's basically what Midnight OS is.
+
+it's a web-playable fake operating system that runs directly in your browser. no setup, no commands, no installation. just open it and boot it up.
 
 # What is this
 
-its a browser-based OS simulation thing with 6 apps in it. boots up with a loading screen, drops you into a menu, and you can open little windows for each module. the whole vibe is cream/mustard/charcoal with pops of red, green and teal; very art deco meets brutalism or whatever. also has a cyberpunk night mode if thats more your thing.
+Midnight OS is a browser-based fake operating system built for those random 3am coding sessions when you're sitting alone and just want something fun running alongside your work.
 
-<img width="1835" height="863" alt="image" src="https://github.com/user-attachments/assets/c6bdb3a1-6e37-41af-9567-e1cafed5d0b2" />
+it boots with its own loading screen, drops you into the main OS interface, and lets you open draggable windows for different modules.
+the main visual style is a dark charcoal interface with muted gold, orange, sage and teal accents. there's also a cyberpunk-style mode for when you want something even more neon and chaotic. the whole thing is meant to feel somewhere between a fake desktop environment, a late-night developer dashboard and a weird little computer that probably shouldn't exist.
+
+<img src="IMAGE 1.png">
 
 # Modules
 
 This a notepad that saves to localStorage. write something, hit commit, it timestamps it and stores it. basically a repo for your thoughts i guess
 
-<img width="1845" height="867" alt="image" src="https://github.com/user-attachments/assets/7a271b1c-3001-4c9f-999e-4e0517812a6e" />
+<img src="files.png">
 
+POMODORO is a pomodoro timer. it has a big pop-art style timer with start/pause and reset controls, because apparently even a fake OS needs to tell you to stop staring at your code and actually focus. beeps when its done
 
-Chrono is a pomodoro timer. looks ridiculous because i gave it this pop-art style display with a giant font and hot pink shadow. start, pause, reset. beeps when its done
+<img src="POMODORO.png">
 
-<img width="1840" height="858" alt="image" src="https://github.com/user-attachments/assets/9d038e60-d485-4fd1-ad5d-74eb579288e5" />
+Settings is where you can switch themes. the main theme is the dark Midnight interface, with a cyberpunk night mode available as an alternate style. the toggle button is the only setting.
 
-Parameters is where you can switch themes. swiss day is the default cream look, cyberpunk night flips everything to dark with green and pink. the toggle button is the only setting.
+<img src="IMAGE 1.png">
+<img src="CYBER.png">
 
-<img width="1837" height="861" alt="image" src="https://github.com/user-attachments/assets/8778be96-8ec4-49fa-9f2a-e5b4aef71c3b" />
-<img width="1811" height="842" alt="image" src="https://github.com/user-attachments/assets/392e324b-fedd-482a-a6d0-54bb31569c2c" />
-
-Not spoiling the moodboard here cuz that one is fun. you check some boxes (geometric, neon, swiss) and hit generate and it scatters random colored blocks across a canvas. you can then set it as your wallpaper. the wallpaper actually persists if you refresh which i thought was neat n cool ofc.
+Not spoiling the wallpaper here cuz that one is fun. you check some boxes (geometric, neon, swiss) and hit generate and it scatters random colored blocks across a canvas. you can then set it as your wallpaper. the wallpaper actually persists if you refresh which i thought was neat n cool ofc.
 
 The Gallery does pretty much nothing, just fake folder icons that all say corrupted or access denied except one that says welcome admin. just a little easter egg
 
-<img width="1836" height="852" alt="image" src="https://github.com/user-attachments/assets/79012ae2-fbc7-4f02-bc45-ce59f22780fd" />
+<img src="GALLERY.png">
 
-And finally Arcade is the chrome dino like game but we have dog alpha male dog, and instead of cactus we have walls, and instead of birds we have female dog lawl cause he is an alpha male dog faaaahhhh. i re-made it with emojis for the dino and cacti and birds. spacebar to jump, score counter. So yea a lil fun thing to try i guess.
+Arcade is the chrome dino like game but we have dog alpha male dog, and instead of cactus we have walls, and instead of birds we have female dog lawl cause he is an alpha male dog faaaahhhh. i re-made it with emojis for the dino and cacti and birds. spacebar to jump, score counter. So yea a lil fun thing to try i guess.
 
-<img width="1828" height="863" alt="image" src="https://github.com/user-attachments/assets/63898b3c-8a75-4e76-93d2-951fa3b9ec2d" />
+<img src="ARCADE.png">
+
+Terminal is just a small coder where you can give it commands and it'll response accordingly it's hardcoded the response and the cmd's so you can only use it but it's cooll
+
+<img src="TERMINAL.png">
+
+And Finally Midnight Video, it is basically the OS's own little video platform like youtube but it's not connected to any API or anything the videos are hardcoded and you can only see those 
+
+<img src="YOUTUBE.png">
+
+P.S: Don't watch those videos at 3AM!!
 
 # how i built it
 
@@ -54,5 +69,4 @@ localStorage for saving logs and wallpaper
 
 # ai use
 
-used ai to help debug the wallpaper layering bug and the collision detection in the dino game and help find typos.
-
+used ai to help debug the wallpaper layering bug and the collision detection in the dino game, help find typos and in making our OS's own youtube :DDD
