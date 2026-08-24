@@ -71,8 +71,8 @@ function openApp(appId) {
 
     windowEl.classList.remove('hidden');
 
-    if (appId === 'data-log') {
-        titleEl.textContent = 'MODULE 01 // DATA LOG';
+    if (appId === 'files') {
+        titleEl.textContent = 'MODULE 01 //     FILES';
         
         bodyEl.innerHTML = `
             <div class="log-form">
@@ -84,8 +84,8 @@ function openApp(appId) {
         `;
         displayLogs();
 
-    } else if (appId === 'chrono') {
-        titleEl.textContent = 'MODULE 02 // CHRONO ENGINE';
+    } else if (appId === 'pomodoro') {
+        titleEl.textContent = 'MODULE 02 // POMODORO';
         bodyEl.innerHTML = `
             <div class="pop-chrono-box">
                 <p style="color: var(--pop-yellow); font-weight: 900; font-size: 0.9rem; letter-spacing: 2px;">
@@ -99,8 +99,8 @@ function openApp(appId) {
             </div>
         `; 
 
-    } else if (appId === 'parameters') {
-        titleEl.textContent = 'MODULE 03 // PARAMETERS';
+    } else if (appId === 'settings') {
+        titleEl.textContent = 'MODULE 03 // SETTINGS';
 
         const currentTheme = document.body.classList.contains('cyberpunk') ? 'SWISS DAY' : 'CYBERPUNK NIGHT';
 
@@ -114,8 +114,9 @@ function openApp(appId) {
             <button id="theme-toggle-btn" class="param-btn" onclick="toggleSystemTheme()">[ SWITCH TO ${currentTheme} ]</button>
         </div>
         `;
-    } else if (appId === 'mood-board') {
-            titleEl.textContent = 'MODULE 04 // MOOD BOARD';
+        
+    } else if (appId === 'wallpaper') {
+            titleEl.textContent = 'MODULE 04 // WALLPAPER';
             bodyEl.innerHTML = `
                 <div class="theme-selectors">
                     <label class="theme-label"><input type="checkbox" id="theme-geo" checked> [ GEOMETRIC ]</label>
@@ -128,6 +129,7 @@ function openApp(appId) {
                 style="background-color: var(--mustard);">[ SET WALLPAPER ]</button>
                 </div>
             `;
+
 } else if (appId === 'gallery') {
     titleEl.textContent = 'MODULE 05 // GALLERY ARCHIVES';
         bodyEl.innerHTML = `
@@ -163,6 +165,48 @@ function openApp(appId) {
                 </div>
             </div>
                     `;
+     } else if (appId === 'terminal') {
+        titleEl.textContent = 'MODULE 07 // TERMINAL';
+        bodyEl.innerHTML = `
+        <div class="terminal-container">
+
+            <div id="terminal-output" class="terminal-output">
+                <div class="terminal-line system">
+                    MIDNIGHT TERMINAL v1.0
+                </div>
+
+                <div class="terminal-line system">
+                    Type <span class="terminal-command">help</span> for available commands
+                </div>
+
+                <div class="terminal-line">
+                    midnight@os:~$ <span class="terminal cursor">█</span>
+                </div>
+            </div>
+
+            <div class="terminal-input-line">
+                <span>midnight@os:~$</span>
+
+                <input
+                    id="terminal-input"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    autofocus
+                >
+            </div>
+
+        <div>
+
+        `;
+
+        setTimeout(() => {
+            document.getElementById('terminal-input')?.focus();
+
+        }, 50);
+
+        setupTerminal();
+
      }
 }
 
@@ -444,4 +488,133 @@ function jumpDino() {
             dino.classList.remove('jump');
         }, 500);
     }
+}
+
+function setupTerminal() {
+
+    const input = document.getElementById('terminal-input');
+    const output = document.getElementById('terminal-output');
+
+    if (!input || !output) return;
+
+    input.addEventListener('keyboard', function (e) {
+        if (e.key !== 'Enter') return;
+
+        const command = input.value.trim();
+
+        if (command === '') return;
+
+        addTerminalLine(
+            `midnight@os:~$ $(command)`,
+            `command`
+        );
+
+        processTerminalCommand(command);
+
+        input.value = '';
+
+    });
+
+}
+
+function addTerminalLine(text, type = '') {
+
+    const output = document.getElementById('terminal-output');
+    if (!output) return;
+    const line = document.createElement('div');
+    line.className = `terminal-line $(type)`;
+    line.textContent = text;
+    output.appendChild(line);
+    output.scrollTop = output.scrollHeight;
+
+}
+
+function processTerminalCommand(rawCommand) {
+
+    const command = rawCommand.toLowerCase().trim();
+
+    if (command === 'help') {
+        addTerminalLine('AVAILABLE COMMANDS:', 'system');
+
+        addTerminalLine('help         - Show available commands');
+        addTerminalLine('clear        - Clear Terminal');
+        addTerminalLine('status       - System status');
+        addTerminalLine('time         - Show current time');
+        addTerminalLine('date         - Show current Date');
+        addTerminalLine('about        - About Midnight OS');
+        addTerminalLine('who are you  - Ask the terminal');
+        addTerminalLine('version      - Show OS version');
+
+        addTerminalLine('open gallery');
+        addTerminalLine('open arcade');
+        addTerminalLine('open pomodoro');
+        addTerminalLine('open files');
+        addTerminalLine('open settings')
+
+        return;
+    }
+
+    if (command === 'clear') {
+        document.getElementById('terminal-output').innerHTML = '';
+
+        return;
+
+    }
+
+    if (command === 'status') {
+        
+        addTerminalLine('SYSTEM STATUS', 'system');
+
+        addTerminalLine('NAME            [ PETER PARKER ]');
+        addTerminalLine('HERO NAME       [ SPIDERMAN ]');
+        addTerminalLine('AGE             [ 19 - UP TO DATE ]');
+        addTerminalLine('STATUS          [ FORGOTTEN ]');
+        addTerminalLine('GIRLFRIEND      [ NONE ]');
+        addTerminalLine('BEST FRIEND     [ NED LEEDS ]');
+        addTerminalLine('LOVE INTEREST   [ MJ ]');
+        addTerminalLine('CORE            [ ONLINE ]');
+        addTerminalLine('MEMORY          [ STABLE ]');
+        addTerminalLine('NETWORK         [ OFFLINE ]');
+        addTerminalLine('SECURITY        [ ACTIVE ]');
+        addTerminalLine('PROTOCOL        [ BARN DOOR ]');
+        addTerminalLine('TECHNOLOGY      [ STARK INDUSTRIES ]');
+        addTerminalLine('ENEMY           [ ULTRON, THANOS, DOOM ]')
+        addTerminalLine('ORGANIZATION    [ AVENGERS ]');
+        addTerminalLine('USERS           [ YOU, E.D.I.T.H');
+        addTerminalLine('EX-USERS        [ TONY STARK, FRIDAY, JARVIS, IRONMAN');
+        addTerminalLine('MIDNIGHT        [ RUNNING ]');
+
+        return;
+    }
+
+    if (command === 'time') {
+        const now = new Date();
+
+        addTerminalLine(
+            'SYSTEM TIME: ' +
+            now.toLocaleTimeString()
+        );
+
+        return;
+
+    }
+
+    if (command === 'date') {
+        const now = new Date();
+
+        addTerminalLine(
+            'SYSTEM DATE: ' +
+            now.toLocaleDateString()
+        );
+
+        return;
+
+    }
+
+    if (command === 'about') {
+
+        addTerminalLine('MIDNIGHT OS - It is ')
+
+    }
+
 }
